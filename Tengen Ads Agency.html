@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head> <meta name="theme-color" content="#4f46e5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tengen Ads Agency</title>
+<meta name="claude:search" content="Ad setup record tracker in Hinglish. Add client, channel, dates and payments; see days left, pending amounts, copy campaign names and status messages. Light card design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --card2:#f1f5f9;
+  --line:#e2e8f0;
+  --text:#0f172a;
+  --muted:#64748b;
+  --accent:#4f46e5;
+  --accent-bg:#eef2ff;
+  --ok:#059669;
+  --ok-bg:#ecfdf5;
+  --wa:#d97706;
+  --wa-bg:#fffbeb;
+  --bad:#dc2626;
+  --bad-bg:#fef2f2;
+  --shadow:0 4px 14px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.45 'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+main{max-width:540px;margin:auto;padding:16px 14px 105px}
+
+/* Top Bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
+.topbar h1{margin:0;font:700 21px 'Space Grotesk',sans-serif;color:var(--text)}
+.topbar h1 span{color:var(--accent)}
+.badge{
+  font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);
+  border:1px solid rgba(5,150,105,.25);padding:5px 10px;border-radius:999px;
+}
+
+/* Bento Stats */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.b-box{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 6px;text-align:center;box-shadow:var(--shadow);
+}
+.b-box b{display:block;font:700 23px 'Space Grotesk',sans-serif;line-height:1.1}
+.b-box span{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;display:block}
+.ok b{color:var(--ok)}.wa b{color:var(--wa)}.bad b{color:var(--bad)}
+
+/* Revenue Card */
+.rev-card{
+  background:linear-gradient(135deg,#1e1b4b 0%,#3730a3 100%);
+  color:#fff;border-radius:16px;padding:15px;margin-bottom:12px;
+  box-shadow:0 8px 20px rgba(55,48,163,.2);
+}
+.rev-lbl{font-size:11px;font-weight:700;letter-spacing:.04em;color:#c7d2fe;text-transform:uppercase}
+.rev-amt{font:700 30px 'Space Grotesk',sans-serif;margin:3px 0 10px}
+.rev-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  border-top:1px solid rgba(255,255,255,.16);padding-top:10px;
+}
+.rev-grid small{display:block;font-size:10.5px;color:#c7d2fe;margin-bottom:2px}
+.rev-grid strong{font-size:13.5px}
+.owe-item{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(255,255,255,.12);border-radius:10px;padding:8px 11px;margin-top:7px;cursor:pointer;
+}
+.owe-item span{font-weight:600;font-size:13px}
+.owe-item strong{color:#fde68a;font-size:13px}
+
+/* Cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:15px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.card-hd h2{margin:0;font:700 15px 'Space Grotesk',sans-serif}
+
+/* Inputs */
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:11px}
+label .opt{font-weight:400;font-size:11px;color:#94a3b8}
+input,select{
+  width:100%;min-width:0;font:14px 'Inter',sans-serif;color:var(--text);
+  background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;margin-top:4px;
+}
+input:focus,select:focus{outline:none;border-color:var(--accent);background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.input-group{display:flex;gap:6px;margin-top:4px}
+.input-group input{margin-top:0;flex:1}
+
+/* Telegram Box */
+.tg-box{
+  display:flex;align-items:center;gap:10px;
+  background:var(--accent-bg);border:1px dashed rgba(79,70,229,.35);
+  border-radius:12px;padding:9px;margin-top:8px;
+}
+.dp{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:#fff;border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.dp img{width:100%;height:100%;object-fit:cover}
+.tg-meta{flex:1;min-width:0}
+.tg-meta small{display:block;color:#3730a3;font-size:11px;font-weight:500;margin-bottom:5px}
+.tg-btns{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 100+ Font Picker Drawer */
+.font-drawer{
+  margin-top:8px;background:#f8fafc;border:1px solid var(--line);
+  border-radius:12px;padding:10px;
+}
+.font-drawer-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.font-drawer-hd input{margin:0;padding:7px 10px;font-size:12.5px}
+.font-list{
+  max-height:210px;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:5px;
+  padding-right:2px;
+}
+.font-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;cursor:pointer;text-align:left;width:100%;
+}
+.font-opt:hover,.font-opt.active{border-color:var(--accent);background:var(--accent-bg)}
+.font-opt .f-sample{font-size:15px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.font-opt .f-name{font-size:10.5px;color:var(--muted);flex-shrink:0}
+
+/* Optional Collapsible */
+details.more{
+  margin-top:12px;background:#f8fafc;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;
+}
+details.more summary{
+  font-size:12.5px;font-weight:700;color:var(--accent);cursor:pointer;
+}
+
+/* Buttons */
+button,a.btn{
+  font:600 12.5px 'Inter',sans-serif;color:var(--text);
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:8px 11px;min-height:36px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+button:active,a.btn:active{transform:scale(.97);background:var(--card2)}
+button.primary{
+  width:100%;min-height:44px;margin-top:13px;
+  background:var(--accent);color:#fff;border:0;
+  font-weight:700;font-size:14px;border-radius:12px;
+  box-shadow:0 5px 14px rgba(79,70,229,.22);
+}
+.btn-xs{padding:6px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
+.btn-font{background:var(--accent-bg);border-color:rgba(79,70,229,.3);color:var(--accent);font-weight:700;white-space:nowrap}
+.btn-wa{background:var(--ok-bg);border-color:rgba(5,150,105,.3);color:var(--ok)}
+.btn-del{color:var(--bad);border-color:rgba(220,38,38,.25);background:var(--bad-bg)}
+
+/* Client Card */
+.c-top{display:flex;align-items:center;gap:10px}
+.c-dp{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:var(--accent-bg);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+}
+.c-dp img{width:100%;height:100%;object-fit:cover}
+.c-info{flex:1;min-width:0}
+.c-name{font:700 15px 'Space Grotesk',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-sub{font-size:11.5px;color:var(--muted)}
+.pill{
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+  border:1px solid currentColor;white-space:nowrap;
+}
+.pill.ok{color:var(--ok);background:var(--ok-bg)}
+.pill.wa{color:var(--wa);background:var(--wa-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+
+.bar{height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:9px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar.wa i{background:var(--wa)}.bar.bad i{background:var(--bad)}
+
+.kv{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+  padding:7px 10px;margin-top:6px;
+}
+.kv>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.kv small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.kv span{font-size:13px;font-weight:500}
+
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.acts>*{flex:1;min-width:80px}
+
+.mu{color:var(--muted);font-size:12px}
+#preview{margin:8px 0 0;color:var(--accent);font-size:12px;font-weight:600}
+[hidden]{display:none!important}
+
+/* Bottom Nav */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));
+  display:flex;gap:8px;justify-content:center;z-index:50;
+}
+.nav button{
+  flex:1;max-width:165px;background:transparent;border:0;color:var(--muted);
+  font-weight:700;font-size:13px;min-height:40px;border-radius:10px;
+}
+.nav button:active{background:var(--card2);color:var(--text)}
+</style>
+</head>
+<body> 
+<main>
+  <div class="topbar">
+    <h1>TENGEN <span>ADS</span></h1>
+    <span class="badge">● LIVE</span>
+  </div>
+
+  <div id="stats"></div>
+
+  <!-- Simple Form -->
+  <div class="card" id="formCard">
+    <div class="card-hd">
+      <h2 id="formHeading">⚡ Naya Setup</h2>
+      <button type="button" class="btn-xs" id="resetBtn">Reset</button>
+    </div>
+
+    <label>Client ka naam
+      <input id="name" list="clients" placeholder="e.g. Rahul Trades" maxlength="80">
+      <datalist id="clients"></datalist>
+    </label>
+
+    <label>Channel Link <span class="opt">(optional)</span>
+      <input id="chLink" type="url" placeholder="https://t.me/channelname" maxlength="300">
+    </label>
+
+    <div class="tg-box">
+      <div class="dp" id="dpWrap">📢</div>
+      <div class="tg-meta">
+        <small id="tgStatus">Channel ki DP photo yahan se lagao</small>
+        <div class="tg-btns">
+          
+          <label class="btn-xs" style="margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;color:var(--text);display:inline-flex;align-items:center">
+            🖼️ DP <input type="file" id="dpFile" accept="image/*" hidden>
+          </label>
+          <button type="button" class="btn-xs btn-del" id="clearDpBtn" hidden>✕</button>
+        </div>
+      </div>
+    </div>
+
+    <label>Channel ka naam <span class="opt">(optional)</span>
+      <div class="input-group">
+        <input id="channel" placeholder="Channel naam likho…" maxlength="150">
+        <button type="button" class="btn-font" id="toggleFontBtn">Aa 100+ Fonts</button>
+      </div>
+    </label>
+
+    <!-- 100+ Fonts Drawer -->
+    <div class="font-drawer" id="fontDrawer" hidden>
+      <div class="font-drawer-hd">
+        <input id="fontSearch" placeholder="Font search karo (e.g. Bold, Script, Gothic)…">
+        <button type="button" class="btn-xs" id="closeFontBtn">Done</button>
+      </div>
+      <div class="font-list" id="fontList"></div>
+    </div>
+
+    <div class="row">
+      <label>Setup date<input id="start" type="date"></label>
+      <label>Kitne din<input id="days" type="number" min="1" max="3650" inputmode="numeric" placeholder="7"></label>
+    </div>
+
+    <div class="row">
+      <label>Total ₹ <span class="opt">(optional)</span><input id="fee" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <label>Mila hua ₹ <span class="opt">(optional)</span><input id="paid" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+    </div>
+
+    <!-- All Optional Extras -->
+    <details class="more">
+      <summary>+ Optional Details (Landing Page, Pixel ID, Note)</summary>
+      <label>Landing Page Link <span class="opt">(optional)</span>
+        <input id="link" type="url" placeholder="https://…" maxlength="500">
+      </label>
+      <label>Pixel ID <span class="opt">(optional)</span>
+        <input id="pixel" placeholder="e.g. 123456789012345" maxlength="80">
+      </label>
+      <label>Note <span class="opt">(optional)</span>
+        <input id="note" placeholder="Extra info…" maxlength="200">
+      </label>
+    </details>
+
+    <p id="preview"></p>
+    <button class="primary" id="save" type="button">+ Setup Add Karo</button>
+  </div>
+
+  <!-- Search & Filter -->
+  <div class="row card">
+    <input id="q" placeholder="Search client or channel…">
+    <select id="filter">
+      <option value="">All setups</option>
+      <option value="ok">Active</option>
+      <option value="wa">Ending soon (≤2 din)</option>
+      <option value="bad">Expired</option>
+    </select>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<nav class="nav">
+  <button type="button" data-go="formCard">➕ Naya</button>
+  <button type="button" data-go="stats">📊 Hisab</button>
+  <button type="button" data-go="q">📋 Clients</button>
+</nav>
+
+<script>
+const $=i=>document.getElementById(i),DAY=864e5,KEY="adHisab_v3";
+let items={},editing=null,currentDp="",rawChannelName="",selectedFontName="Normal",tgTimer=null;
+const safe=u=>/^https?:\/\/\S+$/i.test(u||"");
+const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const ms=s=>Date.parse(s+"T00:00:00Z");
+const fmt=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const shortFmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const end=x=>ms(x.start)+x.days*DAY;
+const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+
+/* =========================================================
+   100+ UNICODE & STYLISH FONT GENERATOR (Copy-Paste Ready)
+   ========================================================= */
+function mapRange(str,upStart,loStart,numStart){
+  return [...str].map(ch=>{
+    const c=ch.charCodeAt(0);
+    if(upStart && c>=65&&c<=90)return String.fromCodePoint(upStart+(c-65));
+    if(loStart && c>=97&&c<=122)return String.fromCodePoint(loStart+(c-97));
+    if(numStart && c>=48&&c<=57)return String.fromCodePoint(numStart+(c-48));
+    return ch;
+  }).join("");
+}
+const wrap=(pre,post,fn)=>s=>pre+fn(s)+post;
+const spaced=(sep)=>s=>[...s].join(sep);
+
+const BASE_STYLES=[
+  ["Normal",s=>s],
+  ["Bold Serif",s=>mapRange(s,0x1D400,0x1D41A,0x1D7CE)],
+  ["Italic Serif",s=>mapRange(s,0x1D434,0x1D44E,0)],
+  ["Bold Italic",s=>mapRange(s,0x1D468,0x1D482,0)],
+  ["Bold Sans",s=>mapRange(s,0x1D5D4,0x1D5EE,0x1D7EC)],
+  ["Italic Sans",s=>mapRange(s,0x1D608,0x1D622,0)],
+  ["Bold Italic Sans",s=>mapRange(s,0x1D63C,0x1D656,0)],
+  ["Script",s=>mapRange(s,0x1D49C,0x1D4B6,0)],
+  ["Bold Script",s=>mapRange(s,0x1D4D0,0x1D4EA,0)],
+  ["Fraktur / Gothic",s=>mapRange(s,0x1D504,0x1D51E,0)],
+  ["Bold Gothic",s=>mapRange(s,0x1D56C,0x1D586,0)],
+  ["Double Struck",s=>mapRange(s,0x1D538,0x1D552,0x1D7D8)],
+  ["Monospace",s=>mapRange(s,0x1D670,0x1D68A,0x1D7F6)],
+  ["Circled",s=>mapRange(s,0x24B6,0x24D0,0x2460)],
+  ["Negative Circled",s=>mapRange(s,0x1F150,0x1F150,0)],
+  ["Squared",s=>mapRange(s,0x1F130,0x1F130,0)],
+  ["Negative Squared",s=>mapRange(s,0x1F170,0x1F170,0)],
+  ["Fullwidth",s=>[...s].map(c=>{const k=c.charCodeAt(0);return k>=33&&k<=126?String.fromCharCode(k+0xFEE0):c}).join("")],
+  ["Spaced Caps",s=>spaced(" ")(s.toUpperCase())],
+  ["UPPERCASE",s=>s.toUpperCase()],
+  ["lowercase",s=>s.toLowerCase()],
+  ["Underline",s=>[...s].map(c=>c+"̲").join("")],
+  ["Double Underline",s=>[...s].map(c=>c+"̳").join("")],
+  ["Strikethrough",s=>[...s].map(c=>c+"̶").join("")],
+  ["Slash Through",s=>[...s].map(c=>c+"̷").join("")],
+  ["Dot Below",s=>[...s].map(c=>c+"̣").join("")],
+  ["Dot Above",s=>[...s].map(c=>c+"̇").join("")],
+  ["Tilde Overlay",s=>[...s].map(c=>c+"̴").join("")],
+  ["Sparkle Wrap",wrap("✨ "," ✨",s=>s)],
+  ["Fire Wrap",wrap("🔥 "," 🔥",s=>s)],
+  ["Crown Wrap",wrap("👑 "," 👑",s=>s)],
+  ["Star Wrap",wrap("★ "," ★",s=>s)],
+  ["Arrow Wrap",wrap("➤ "," ◄",s=>s)],
+  ["Bracket Wrap",wrap("【 "," 】",s=>s)],
+  ["Wave Wrap",wrap("〰 "," 〰",s=>s)],
+  ["Diamond Wrap",wrap("◈ "," ◈",s=>s)]
+];
+
+/* Auto-build 108+ unique combinations (36 base styles + 72 decorated/pro styles) */
+const DECOR=[
+  ["• Pro",s=>"• "+s+" •"],
+  ["⚡ Electric",s=>"⚡ "+s],
+  ["✓ Verified",s=>s+" ✓"],
+  ["「Frame」",s=>"「 "+s+" 」"]
+];
+const ALL_FONTS=[];
+BASE_STYLES.forEach(([n,fn])=>ALL_FONTS.push([n,fn]));
+for(let i=1;i<=18;i++){
+  const [bn,bfn]=BASE_STYLES[i];
+  DECOR.forEach(([dn,dfn])=>ALL_FONTS.push([bn+" "+dn,s=>dfn(bfn(s))]));
+}
+
+function renderFontList(){
+  const query=($("fontSearch").value||"").toLowerCase();
+  const sampleBase=(rawChannelName||$("channel").value.trim()||"Alpha Channel");
+  const list=$("fontList");list.replaceChildren();
+  ALL_FONTS
+    .filter(([n])=>n.toLowerCase().includes(query))
+    .forEach(([n,fn])=>{
+      const btn=document.createElement("button");
+      btn.type="button";btn.className="font-opt"+(selectedFontName===n?" active":"");
+      const transformed=fn(sampleBase);
+      btn.innerHTML=`<span class="f-sample"></span><span class="f-name"></span>`;
+      btn.querySelector(".f-sample").textContent=transformed;
+      btn.querySelector(".f-name").textContent=n;
+      btn.onclick=()=>{
+        if(!rawChannelName)$("channel").value=sampleBase;
+        rawChannelName=rawChannelName||$("channel").value;
+        selectedFontName=n;
+        $("channel").value=transformed;
+        renderFontList();
+      };
+      list.append(btn);
+    });
+}
+
+$("toggleFontBtn").onclick=()=>{
+  const d=$("fontDrawer");
+  d.hidden=!d.hidden;
+  if(!d.hidden){
+    if(!rawChannelName)rawChannelName=$("channel").value.trim();
+    renderFontList();
+  }
+};
+$("closeFontBtn").onclick=()=>{$("fontDrawer").hidden=true};
+$("fontSearch").oninput=renderFontList;
+$("channel").oninput=()=>{
+  rawChannelName=$("channel").value;
+  selectedFontName="Normal";
+  if(!$("fontDrawer").hidden)renderFontList();
+};
+
+/* Core App Logic */
+function status(x){
+  const left=Math.round((end(x)-today)/DAY);
+  if(ms(x.start)>today)return["ok","Upcoming"];
+  if(left<0)return["bad","Expired"];
+  if(left===0)return["wa","Ends Today"];
+  return[left<=2?"wa":"ok",left+" din baaki"];
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+
+function copyBtn(get,label="Copy",cls=""){
+  const b=el("button",label,cls);b.type="button";
+  b.onclick=async()=>{
+    const text=get();let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+      const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();
+      try{ok=document.execCommand("copy")}catch(_){}t.remove();
+    }
+    b.textContent=ok?"✓ Copied":"Error";
+    setTimeout(()=>b.textContent=label,1400);
+  };
+  return b;
+}
+
+function setDp(src,fallback="📢"){
+  currentDp=src||"";
+  const w=$("dpWrap");w.replaceChildren();
+  if(currentDp){
+    const img=document.createElement("img");img.src=currentDp;
+    img.onerror=()=>w.textContent=fallback;
+    w.append(img);$("clearDpBtn").hidden=false;
+  }else{
+    w.textContent=fallback;$("clearDpBtn").hidden=true;
+  }
+}
+
+$("dpFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas"),sz=128;c.width=c.height=sz;
+      const ctx=c.getContext("2d"),min=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-min)/2,(img.height-min)/2,min,min,0,0,sz,sz);
+      setDp(c.toDataURL("image/jpeg",0.82));
+      $("tgStatus").textContent="✓ Custom DP set";
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+};
+$("clearDpBtn").onclick=()=>{setDp("");$("dpFile").value="";$("tgStatus").textContent="DP removed"};
+
+function extractTgUrl(raw){
+  raw=(raw||"").trim();if(!raw)return"";
+  if(/^@?[a-zA-Z0-9_]{4,}$/.test(raw))return"https://t.me/"+raw.replace(/^@/,"");
+  if(/^https?:\/\/(t\.me|telegram\.me)\//i.test(raw))return raw;
+  return"";
+}
+
+let col=null;
+function saveLocal(){if(!col)try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+async function put(id,x){
+  try{if(col)await col.doc(id).set(x);items[id]=x;saveLocal();return true}
+  catch(e){$("preview").textContent="Save nahi hua, dobara try karo.";alertBox();return false}
+}
+async function drop(id){
+  try{if(col)await col.doc(id).delete();delete items[id];saveLocal();return true}
+  catch(e){$("preview").textContent="Delete nahi hua, dobara try karo.";alertBox();return false}
+}
+function alertBox(){$("preview").scrollIntoView({block:"center"})}
+
+function render(){
+  const all=Object.entries(items);
+  const count=k=>all.filter(a=>status(a[1])[0]===k).length;
+  const stats=$("stats");stats.replaceChildren();
+
+  const b=el("div","","bento");
+  for(const[k,t]of[["ok","Active"],["wa","Ending Soon"],["bad","Expired"]]){
+    const d=el("div","","b-box "+k);d.append(el("b",count(k)),el("span",t));b.append(d);
+  }
+  stats.append(b);
+
+  const due=all.reduce((n,[,x])=>n+Math.max(0,(x.fee||0)-(x.paid||0)),0);
+  const mon=new Date(today).toISOString().slice(0,7);
+  const sum=f=>all.reduce((n,[,x])=>n+f(x),0);
+
+  const rc=el("div","","rev-card");
+  rc.append(el("div","Pending Collection","rev-lbl"),el("div",rs(due),"rev-amt"));
+  const rg=el("div","","rev-grid");
+  for(const[t,v]of[["This Month",sum(x=>x.start.startsWith(mon)?x.fee||0:0)],["Total Business",sum(x=>x.fee||0)],["Collected",sum(x=>x.paid||0)]]){
+    const d=el("div","");d.append(el("small",t),el("strong",rs(v)));rg.append(d);
+  }
+  rc.append(rg);
+
+  const owe={};
+  for(const[,x]of all){
+    const bal=Math.max(0,(x.fee||0)-(x.paid||0));
+    if(bal>0){const k=x.name.toLowerCase();owe[k]=owe[k]||{name:x.name,sum:0};owe[k].sum+=bal}
+  }
+  for(const o of Object.values(owe).sort((a,b)=>b.sum-a.sum)){
+    const row=el("div","","owe-item");
+    row.append(el("span",o.name),el("strong",rs(o.sum)));
+    row.onclick=()=>{$("q").value=o.name;$("filter").value="";render();$("q").scrollIntoView({behavior:"smooth"})};
+    rc.append(row);
+  }
+  stats.append(rc);
+
+  $("clients").replaceChildren(...[...new Set(all.map(a=>a[1].name))].map(n=>new Option(n)));
+
+  const q=$("q").value.toLowerCase(),f=$("filter").value;
+  const rows=all
+    .filter(([,x])=>(x.name+" "+(x.channel||"")+" "+(x.chLink||"")).toLowerCase().includes(q)&&(!f||status(x)[0]===f))
+    .sort((a,b)=>{const k=x=>end(x)<today?1e15-end(x):end(x);return k(a[1])-k(b[1])});
+
+  $("list").replaceChildren(...rows.map(([id,x])=>{
+    const c=el("div","","card"),s=status(x);
+    const left=Math.round((end(x)-today)/DAY);
+    const ran=Math.max(0,Math.min(x.days,Math.round((today-ms(x.start))/DAY)));
+
+    const top=el("div","","c-top");
+    const dp=el("div","","c-dp");
+    if(x.dp){const img=document.createElement("img");img.src=x.dp;img.onerror=()=>dp.textContent=(x.channel||x.name||"A")[0].toUpperCase();dp.append(img)}
+    else dp.textContent=(x.channel||x.name||"A")[0].toUpperCase();
+    const info=el("div","","c-info");
+    info.append(el("div",x.name,"c-name"),el("div",shortFmt(ms(x.start))+" → "+shortFmt(end(x))+" · "+ran+"/"+x.days+" days","c-sub"));
+    top.append(dp,info,el("span",s[1],"pill "+s[0]));
+    c.append(top);
+
+    const bar=el("div","","bar "+s[0]),fill=el("i","");
+    fill.style.width=Math.max(4,Math.min(100,(today-ms(x.start))/DAY/x.days*100))+"%";
+    bar.append(fill);c.append(bar);
+
+    const kv=(title,val,...btns)=>{
+      const d=el("div","","kv"),t=el("div","");
+      t.append(el("small",title),el("span",val));d.append(t,...btns);c.append(d);
+    };
+
+    if(x.channel){
+      const btns=[copyBtn(()=>x.channel,"Copy","btn-xs")];
+      if(safe(x.chLink)){const a=el("a","Open","btn btn-xs");a.href=x.chLink;a.target="_blank";a.rel="noopener";btns.push(a)}
+      kv("Channel Name",x.channel,...btns);
+    }else if(safe(x.chLink)){
+      const a=el("a","Open","btn btn-xs");a.href=x.chLink;a.target="_blank";a.rel="noopener";
+      kv("Channel Link",x.chLink,a);
+    }
+
+    const camp="Tengen | "+x.name+" | "+new Date(ms(x.start)).toLocaleDateString("en-GB",{day:"2-digit",month:"short",timeZone:"UTC"}).replace(" ","-");
+    kv("Campaign Name",camp,copyBtn(()=>camp,"Copy","btn-xs"));
+
+    if(safe(x.link)){
+      const a=el("a","Open","btn btn-xs");a.href=x.link;a.target="_blank";a.rel="noopener";
+      kv("Landing Page",x.link,copyBtn(()=>x.link,"Copy","btn-xs"),a);
+    }
+    if(x.pixel)kv("Pixel ID",x.pixel,copyBtn(()=>x.pixel,"Copy","btn-xs"));
+
+    const bal=Math.max(0,(x.fee||0)-(x.paid||0));
+    if(x.fee)kv("Payment",bal?rs(bal)+" pending (Total "+rs(x.fee)+")":"✓ Paid ("+rs(x.fee)+")");
+    if(x.note)c.append(el("div","Note: "+x.note,"mu"));
+
+    const statusMsg=()=>{
+      const st=left>0?`${left} day(s) remaining`:left===0?`Ending TODAY (${x.days}-day plan done)`:`EXPIRED (${Math.abs(left)} day(s) ago)`;
+      return[
+        `🚀 *TENGEN ADS AGENCY — CAMPAIGN STATUS*`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `👤 *Client:* ${x.name}`,
+        x.channel?`📢 *Channel:* ${x.channel}`:null,
+        x.chLink?`🔗 *Channel Link:* ${x.chLink}`:null,
+        x.link?`🌐 *Landing Page:* ${x.link}`:null,
+        x.pixel?`🎯 *Pixel ID:* ${x.pixel}`:null,
+        ``,
+        `📅 *Start:* ${fmt(ms(x.start))}`,
+        `🏁 *End:* ${fmt(end(x))}`,
+        `⏱️ *Progress:* ${ran} / ${x.days} days completed`,
+        `📌 *Status:* ${st}`,
+        x.fee?`\n💰 *PAYMENT*\n• Total: ${rs(x.fee)}\n• Received: ${rs(x.paid||0)}\n• Pending: ${rs(bal)}`:null,
+        ``,
+        (left<=2||bal>0)?`⚠️ *Action Required:* Ads nonstop chalte rahein, iske liye kripya renewal/pending payment clear kar dein.`:`✅ Your ad campaign is active & running smoothly.`,
+        `— *Tengen Ads Agency*`
+      ].filter(Boolean).join("\n");
+    };
+
+    const acts=el("div","","acts");
+    acts.append(copyBtn(statusMsg,"📋 Status"));
+    const wa=el("a","WhatsApp","btn btn-wa");
+    wa.href="https://wa.me/?text="+encodeURIComponent(statusMsg());
+    wa.target="_blank";wa.rel="noopener";acts.append(wa);
+
+    if(bal){
+      const pay=el("button","+ Pay");pay.type="button";
+      pay.onclick=()=>{
+        pay.hidden=true;
+        const d=el("div","","row"),i=el("input",""),ok=el("button","Save");
+        i.type="number";i.min=1;i.placeholder="Amount ₹ (due "+bal+")";ok.type="button";
+        ok.onclick=async()=>{const v=+i.value;if(!(v>0))return;if(await put(id,{...x,paid:(x.paid||0)+v}))render()};
+        d.append(i,ok);c.append(d);
+      };
+      acts.append(pay);
+    }
+
+    const renew=el("button","Renew");renew.type="button";
+    renew.onclick=()=>{
+      reset();
+      for(const k of["name","channel","chLink","link","pixel","days","fee"])$(k).value=x[k]||"";
+      rawChannelName=x.channel||"";
+      setDp(x.dp||"",(x.channel||x.name||"A")[0].toUpperCase());
+      $("start").value=new Date(Math.max(end(x),today)).toISOString().slice(0,10);
+      preview();scrollTo({top:0,behavior:"smooth"});
+    };
+    const ed=el("button","Edit");ed.type="button";
+    ed.onclick=()=>{
+      editing=id;$("formHeading").textContent="✏️ Edit Setup";
+      for(const k of["name","channel","chLink","link","pixel","start","days","note","fee","paid"])$(k).value=x[k]||"";
+      rawChannelName=x.channel||"";
+      setDp(x.dp||"",(x.channel||x.name||"A")[0].toUpperCase());
+      $("save").textContent="Save Changes";preview();scrollTo({top:0,behavior:"smooth"});
+    };
+    const del=el("button","Delete","btn-del");del.type="button";
+    del.onclick=async()=>{
+      if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Sure?";return}
+      if(await drop(id)){if(editing===id)reset();render()}
+    };
+    acts.append(renew,ed,del);
+    c.append(acts);
+    return c;
+  }));
+
+  if(!rows.length)$("list").append(el("div",all.length?"No match found.":"No setups yet. Add one above.","card mu"));
+}
+
+function preview(){
+  const s=$("start").value,d=+$("days").value;
+  $("preview").textContent=s&&d>0&&d<=3650?`End Date: ${fmt(end({start:s,days:d}))}`:"";
+}
+function reset(){
+  editing=null;rawChannelName="";selectedFontName="Normal";
+  $("formHeading").textContent="⚡ Naya Setup";
+  $("fontDrawer").hidden=true;
+  for(const k of["name","channel","chLink","link","pixel","days","note","fee","paid"])$(k).value="";
+  $("dpFile").value="";setDp("");
+  $("tgStatus").textContent="Channel ki DP photo yahan se lagao";
+  $("start").valueAsDate=new Date(today);
+  $("save").textContent="+ Setup Add Karo";preview();
+}
+$("resetBtn").onclick=reset;
+
+$("save").onclick=async()=>{
+  const x={
+    name:$("name").value.trim(),
+    channel:$("channel").value.trim(),
+    chLink:$("chLink").value.trim(),
+    dp:currentDp,
+    link:$("link").value.trim(),
+    pixel:$("pixel").value.trim(),
+    start:$("start").value,
+    days:+$("days").value,
+    note:$("note").value.trim(),
+    fee:Math.max(0,+$("fee").value||0),
+    paid:Math.max(0,+$("paid").value||0)
+  };
+  if(x.link&&!safe(x.link)){$("preview").textContent="Landing page link https:// se shuru hona chahiye.";return}
+  if(!x.name||!x.start||!Number.isInteger(x.days)||x.days<1||x.days>3650){$("preview").textContent="Naam, date aur din sahi se bharo.";return}
+  const id=editing||"s"+Date.now();
+  $("save").disabled=true;
+  if(await put(id,x)){reset();render()}
+  $("save").disabled=false;
+};
+
+$("start").oninput=$("days").oninput=preview;
+$("q").oninput=$("filter").onchange=render;
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+  const t=$(b.dataset.go);(t.closest(".card")||t).scrollIntoView({behavior:"smooth"});
+});
+
+reset();render();$("save").disabled=true;
+(async()=>{
+  try{
+    const db=window.claude&&await claude.use("db"),user=db&&await claude.use("user");
+    if(db&&user){
+      const c=db.collection("data/users/"+await user.id());
+      c.onSnapshot(sn=>{col=c;const o={};sn.docs.forEach(d=>o[d.id]=d.data());delete o._link;items=o;$("save").disabled=false;render()},
+        ()=>{$("preview").textContent="Data load nahi hua. Page dobara kholo."});
+      return;
+    }
+  }catch(e){}
+  try{items=JSON.parse(localStorage.getItem(KEY)||"{}");delete items._link}catch(e){}
+  $("save").disabled=false;render();
+})();
+</script>
+</body>
+</html>
